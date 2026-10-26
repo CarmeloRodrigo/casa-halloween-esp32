@@ -1,4 +1,4 @@
-# Casa Halloween: dos plantas de 13 LED
+# Casa Halloween:
 
 [English version](README.en.md) · Español
 
