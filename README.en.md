@@ -1,4 +1,4 @@
-# Halloween house: ESP32 lighting
+# Halloween house:
 
 [Español](README.md) · **English**
 
