@@ -1,5 +1,9 @@
 # Casa Halloween: dos plantas de 13 LED
 
+[English version](README.en.md) · Español
+
+Para cargar la interfaz en inglés, selecciona el entorno **esp32dev_en** de PlatformIO y pulsa Upload. El entorno **esp32dev** mantiene la interfaz en español. Ambos comparten los ajustes guardados.
+
 Firmware PlatformIO para ESP32 clasico WROOM-32, con una pagina local incluida.
 
 ## Cargar y abrir
