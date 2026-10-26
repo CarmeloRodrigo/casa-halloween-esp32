@@ -1,0 +1,13 @@
+.pio/
+.vscode/
+.video-tools/
+
+# Archivos de trabajo y exportaciones del video; no forman parte del firmware.
+/media/
+/exports/
+/scripts/*video*.py
+/scripts/halloween_contours.json
+
+# Cache local de Python.
+__pycache__/
+*.pyc
