@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const source=fs.readFileSync(new URL('../src/home_ui.h',import.meta.url),'utf8');
+const english=process.env.UI_LANGUAGE==='en';
+const source=fs.readFileSync(new URL(english?'../src/home_ui_en.h':'../src/home_ui.h',import.meta.url),'utf8');
 const script=source.match(/<script>([\s\S]*?)<\/script>/)[1];
 const elements=new Map();
 function parse(html){
@@ -62,7 +63,7 @@ releasePoll();await polling;
 assert.equal(elements.get('light0').attrs['aria-pressed'],'true');
 delayed=false;fail=true;
 await elements.get('scene1').listeners.click();
-assert(!elements.get('scene1').disabled);assert.match(elements.get('status').textContent,/No encuentro/);
+assert(!elements.get('scene1').disabled);assert.match(elements.get('status').textContent,english?/I cannot find/:/No encuentro/);
 assert(!calls.some(c=>c.path==='/api/settings'),'Play never overwrites setup');
 assert.match(source,/href="\/setup"/);
 console.log('PASS: seven direct toggles, four stories, interruption, blackout, polling race, network errors and setup separation.');

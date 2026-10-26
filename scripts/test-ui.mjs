@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../src/web_ui.h',import.meta.url),'utf8');
+const english=process.env.UI_LANGUAGE==='en';
+const html=fs.readFileSync(new URL(english?'../src/web_ui_en.h':'../src/web_ui.h',import.meta.url),'utf8');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const elements=new Map();
 function parse(markup){
@@ -60,6 +61,6 @@ assert.equal(elements.get('enabled').checked,false);
 fail=true;
 await vm.runInContext('apply(false)',context);
 assert(!elements.get('save').disabled,'Unlock controls after network errors');
-assert.match(elements.get('status').textContent,/No se pudo aplicar/);
+assert.match(elements.get('status').textContent,english?/Could not apply/:/No se pudo aplicar/);
 assert.equal((html.match(/<option value="\d">/g)||[]).length,10);
 console.log('PASS: initial scene, 10 programs, 36 settings, independent switches, layout, save, limits, blackout and network errors.');

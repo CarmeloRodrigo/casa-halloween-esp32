@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const english=process.env.UI_LANGUAGE==='en';
 const defaults=()=>({enabled:true,plEnabled:true,wsEnabled:true,cycleColors:true,plBrightness:160,wsBrightness:70,houseMode:1,groupSize:3,interval:850,
   props:[{color:'#24FF18',brightness:200,mode:3,enabled:true},{color:'#FF5808',brightness:230,mode:2,enabled:true},{color:'#FFD078',brightness:200,mode:1,enabled:true},{color:'#FFD078',brightness:200,mode:1,enabled:true},{color:'#1260FF',brightness:200,mode:4,enabled:true}],
   floors:[{color:'#FF740C',count:13,enabled:true},{color:'#8D32FF',count:13,enabled:true}]});
@@ -16,13 +17,13 @@ function currentLive(){
   if(live.scene===2){live.lights=[t>1900,t>400,t>4400,t>4400,t>3600,t>6100,t>6100];live.intro=t<7900}
   if(live.scene===3){live.lights=[t>100,t>100,t>100,t>100,t>100,t>1500,t>1500];live.intro=t<3000}
   if(live.scene===4){live.lights=t<4000?[...night]:Array(7).fill(false);live.intro=t<4000;if(!live.intro)live.scene=0}
-  live.message=live.scene?(live.intro?'La historia está empezando…':'Las ventanas están jugando'):'Toca una luz para jugar';
+  live.message=english?(live.scene?(live.intro?'The story is starting…':'The windows are playing'):'Tap a light to play'):(live.scene?(live.intro?'La historia está empezando…':'Las ventanas están jugando'):'Toca una luz para jugar');
   return live;
 }
 http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   if(req.url==='/'||req.url==='/setup'){
-    const source=fs.readFileSync(path.join(root,req.url==='/'?'src/home_ui.h':'src/web_ui.h'),'utf8');
+    const source=fs.readFileSync(path.join(root,req.url==='/'?(english?'src/home_ui_en.h':'src/home_ui.h'):(english?'src/web_ui_en.h':'src/web_ui.h')),'utf8');
     res.setHeader('Content-Type','text/html; charset=utf-8');
     return res.end(source.split('R"HTML(')[1].split(')HTML";')[0]);
   }
