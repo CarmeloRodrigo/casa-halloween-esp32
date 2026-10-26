@@ -5,8 +5,7 @@
 #include <Preferences.h>
 #include "lighting.h"
 #include "playback.h"
-#include "web_ui.h"
-#include "home_ui.h"
+#include "language.h"
 
 Config config = defaultConfig();
 Lighting lighting;
@@ -121,11 +120,11 @@ bool parseConfig(Config &next) {
 void apply() {
   Config next=config;
   if(!parseConfig(next)) {
-    server.send(400,"text/plain; charset=utf-8","Revisa los valores: como máximo 300 WS2812 en total."); return;
+    server.send(400,"text/plain; charset=utf-8",UI_TEXT("Revisa los valores: como máximo 300 WS2812 en total.", "Check the settings: maximum 300 WS2812 LEDs in total.")); return;
   }
   const bool save=server.arg("save")=="1";
   if(save && prefs.putBytes("scene5",&next,sizeof(next))!=sizeof(next)) {
-    server.send(500,"text/plain; charset=utf-8","No se pudo guardar. Los ajustes anteriores siguen activos."); return;
+    server.send(500,"text/plain; charset=utf-8",UI_TEXT("No se pudo guardar. Los ajustes anteriores siguen activos.", "Could not save. The previous settings are still active.")); return;
   }
   config=next;
   playback.fromSetup(config);
@@ -177,7 +176,7 @@ void setup() {
   server.on("/api/live",HTTP_GET,liveState);
   server.on("/api/scene",HTTP_POST,[](){
     uint8_t id;
-    if(!parseByte("id",id,1,4)){server.send(400,"text/plain","Escena no valida");return;}
+    if(!parseByte("id",id,1,4)){server.send(400,"text/plain",UI_TEXT("Escena no valida", "Invalid scene"));return;}
     playback.start(id,millis());
     renderFrame(millis());
     liveState();
@@ -185,7 +184,7 @@ void setup() {
   server.on("/api/manual",HTTP_POST,[](){
     uint8_t target;bool enabled;
     if(!parseByte("target",target,0,6) || !parseBool("enabled",enabled)){
-      server.send(400,"text/plain","Luz no valida");return;
+      server.send(400,"text/plain",UI_TEXT("Luz no valida", "Invalid light"));return;
     }
     playback.manual(target,enabled);
     renderFrame(millis());
@@ -196,7 +195,7 @@ void setup() {
   server.on("/api/settings",HTTP_POST,apply);
   server.on("/api/off",HTTP_POST,[](){config.enabled=false;playback.fromSetup(config);renderFrame(millis());state();});
   server.on("/api/defaults",HTTP_POST,[](){config=defaultConfig();playback.fromSetup(config);renderFrame(millis());state();});
-  server.onNotFound([](){server.send(404,"text/plain","No encontrado");});
+  server.onNotFound([](){server.send(404,"text/plain",UI_TEXT("No encontrado", "Not found"));});
   server.begin();
   Serial.println("Casa-Halloween / calabaza123 / http://192.168.4.1");
 }

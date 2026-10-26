@@ -1,5 +1,6 @@
 #pragma once
 #include "lighting.h"
+#include "language.h"
 
 // Playback is transient: children's controls never overwrite the saved setup.
 class Playback {
@@ -95,22 +96,22 @@ class Playback {
   const char *message(uint32_t now) const {
     const uint32_t t = now - started;
     if (scene == 1 && intro) {
-      if (t < 600) return "Shhh… la casa duerme";
-      if (t < 1400) return "¡La calabaza despierta!";
-      if (t < 3500) return "Se enciende el farol uno";
-      if (t < 5700) return "Ahora, el farol dos";
-      return "¡La casa se ilumina!";
+      if (t < 600) return UI_TEXT("Shhh… la casa duerme", "Shhh… the house is sleeping");
+      if (t < 1400) return UI_TEXT("¡La calabaza despierta!", "The pumpkin is waking up!");
+      if (t < 3500) return UI_TEXT("Se enciende el farol uno", "Lantern one lights up");
+      if (t < 5700) return UI_TEXT("Ahora, el farol dos", "Now lantern two");
+      return UI_TEXT("¡La casa se ilumina!", "The house lights up!");
     }
     if (scene == 2 && intro) {
-      if (t < 1900) return "El fuego despierta";
-      if (t < 3600) return "La poción hace magia";
-      return "¡La magia llega a la casa!";
+      if (t < 1900) return UI_TEXT("El fuego despierta", "The fire wakes up");
+      if (t < 3600) return UI_TEXT("La poción hace magia", "The potion works its magic");
+      return UI_TEXT("¡La magia llega a la casa!", "Magic reaches the house!");
     }
-    if (scene == 3 && intro) return "¡Empieza la fiesta!";
-    if (scene == 4) return "Buenas noches, casita";
-    if (scene) return "Las ventanas están jugando";
-    for (const auto value : on) if (value) return "Tú mandas: toca una luz";
-    return "La casita está dormida";
+    if (scene == 3 && intro) return UI_TEXT("¡Empieza la fiesta!", "Let the party begin!");
+    if (scene == 4) return UI_TEXT("Buenas noches, casita", "Goodnight, little house");
+    if (scene) return UI_TEXT("Las ventanas están jugando", "The windows are playing");
+    for (const auto value : on) if (value) return UI_TEXT("Tú mandas: toca una luz", "Your turn: tap a light");
+    return UI_TEXT("La casita está dormida", "The little house is sleeping");
   }
 
  private:

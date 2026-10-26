@@ -1,0 +1,34 @@
+// English interface. Select the esp32dev_en PlatformIO environment.
+#pragma once
+#include <Arduino.h>
+const char HOME_UI[] PROGMEM = R"HTML(<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b1230"><title>My magical little house</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#160f25;color:#fff8ed}*{box-sizing:border-box}body{margin:0;padding:24px 18px 125px;background:radial-gradient(ellipse at top,#382044 0,#160f25 65%);min-height:100vh}main{max-width:780px;margin:auto}header{text-align:center;margin:0 0 25px}.stars{color:#ffce78;letter-spacing:20px;font-size:22px}h1{font-size:clamp(30px,6vw,44px);margin:10px 0 5px;line-height:1.1}header p{color:#d8c8e6;margin:12px 0}.hero{font-size:48px}h2{font-size:23px;margin:30px 0 14px}.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0;transition:transform .12s,box-shadow .12s}button:active{transform:scale(.97)}.scene{border-radius:24px;min-height:145px;padding:18px 12px;color:#25142c;box-shadow:0 5px 0 #0004;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.scene .icon{font-size:48px;line-height:1.2}.scene strong{font-size:24px}.scene small{font-size:13px}.pumpkin{background:#ffb35d}.magic{background:#c0e78c}.party{background:#dbc0ff}.sleep{background:#a9ceff}.scene[aria-pressed=true]{box-shadow:0 0 0 4px #fff8ed,0 6px 0 #0005}.status-box{border:1px solid #79618e;border-radius:18px;padding:13px 16px;text-align:center;background:#21172f;margin:22px 0 0;min-height:52px}#status{margin:0;color:#ffdfa5;font-size:17px}.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.light{background:#2b2038;color:#e6d8f1;min-height:125px;border:2px solid #654d7b;border-radius:20px;padding:13px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.light .icon{font-size:34px;line-height:1.2}.light strong{font-size:17px}.light .state{font-size:12px;letter-spacing:.7px}.light[aria-pressed=true]{background:#f6dca0;border-color:#ffeec5;color:#382519;box-shadow:0 0 18px #ffd38425}.footer{margin:28px 0 0;text-align:center}.footer a{color:#c4b3d3;font-size:13px;padding:14px;display:inline-block}.stop-wrap{position:fixed;bottom:0;left:0;right:0;padding:12px 18px 18px;background:linear-gradient(transparent,#160f25 20%);z-index:3}.stop{max-width:780px;width:100%;display:block;margin:auto;border:2px solid #ffb4ae;background:#913d4d;color:#fff6f0;border-radius:20px;padding:16px;font-size:22px;font-weight:800;min-height:65px}button:focus-visible,a:focus-visible{outline:4px solid #fff;outline-offset:5px}button:disabled{opacity:.6;cursor:wait}@media(min-width:650px){.scenes{grid-template-columns:repeat(4,minmax(0,1fr))}.lights{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style></head><body><main>
+<header><div class="stars" aria-hidden="true">✦ ✧ ✦</div><div class="hero" aria-hidden="true">🏠🎃</div><h1>My magical little house</h1><p>Tap a picture… and let the magic begin!</p></header>
+<section aria-labelledby="stories"><h2 id="stories">Let's play</h2><div class="scenes">
+<button id="scene1" class="scene pumpkin" type="button" aria-pressed="false"><span class="icon" aria-hidden="true">🎃</span><strong>Boo!</strong><small>Wake up the house</small></button>
+<button id="scene2" class="scene magic" type="button" aria-pressed="false"><span class="icon" aria-hidden="true">🧪</span><strong>Potion</strong><small>Magic in the cauldron</small></button>
+<button id="scene3" class="scene party" type="button" aria-pressed="false"><span class="icon" aria-hidden="true">✨</span><strong>Party</strong><small>All the lights play</small></button>
+<button id="scene4" class="scene sleep" type="button" aria-pressed="false"><span class="icon" aria-hidden="true">🌙</span><strong>Bedtime</strong><small>Soft lights… sweet dreams</small></button>
+</div></section><div class="status-box"><p id="status" role="status" aria-live="polite">Looking for the house…</p></div>
+<section aria-labelledby="manual"><h2 id="manual">My turn to play</h2><div id="lights" class="lights"></div></section>
+<div class="footer"><a href="/setup">⚙ Grown-ups · Settings</a></div>
+</main><div class="stop-wrap"><button id="off" class="stop" type="button">🌑 All lights off</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const names=['Potion','Fire','Lantern 1','Lantern 2','Pumpkin','Downstairs','Upstairs'];
+const icons=['🧪','🔥','🏮','🏮','🎃','🏠','🏰'];
+$('lights').innerHTML=names.map((name,i)=>`<button id="light${i}" type="button" class="light" aria-pressed="false"><span class="icon" aria-hidden="true">${icons[i]}</span><strong>${name}</strong><span class="state" id="state${i}">OFF</span></button>`).join('');
+let current=null,pending=false,refreshing=false,revision=0;
+function lock(value){pending=value;document.querySelectorAll('button').forEach(button=>button.disabled=value)}
+function show(state){current=state;for(let i=0;i<7;i++){$('light'+i).setAttribute('aria-pressed',String(state.lights[i]));$('state'+i).textContent=state.lights[i]?'ON':'OFF'}for(let i=1;i<=4;i++)$('scene'+i).setAttribute('aria-pressed',String(state.scene===i));$('status').textContent=state.message}
+async function request(path,body){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);try{const response=await fetch(path,{method:body?'POST':'GET',body,signal:controller.signal,cache:'no-store'});if(!response.ok)throw new Error('Could not complete the request');return await response.json()}finally{clearTimeout(timer)}}
+async function command(path,values={}){if(pending)return;revision++;lock(true);try{show(await request(path,new URLSearchParams(values)))}catch(error){$('status').textContent='I cannot find the house. Check Wi-Fi and tap again.'}finally{lock(false)}}
+async function refresh(){if(pending||refreshing)return;refreshing=true;const ticket=revision;try{const state=await request('/api/live');if(!pending&&ticket===revision)show(state)}catch(error){if(!pending&&ticket===revision)$('status').textContent='Connect to the Casa-Halloween Wi-Fi network.'}finally{refreshing=false}}
+for(let i=1;i<=4;i++)$('scene'+i).addEventListener('click',()=>command('/api/scene',{id:String(i)}));
+for(let i=0;i<7;i++)$('light'+i).addEventListener('click',()=>{if(current)return command('/api/manual',{target:String(i),enabled:current.lights[i]?'0':'1'})});
+$('off').addEventListener('click',()=>command('/api/live/off'));
+refresh();setInterval(refresh,1200);
+</script></body></html>)HTML";
