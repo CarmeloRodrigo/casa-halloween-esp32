@@ -1,10 +1,16 @@
-# Casa Halloween:
+# Casa Halloween: dos plantas de 13 LED
 
 [English version](README.en.md) · Español
 
 Para cargar la interfaz en inglés, selecciona el entorno **esp32dev_en** de PlatformIO y pulsa Upload. El entorno **esp32dev** mantiene la interfaz en español. Ambos comparten los ajustes guardados.
 
 Firmware PlatformIO para ESP32 clasico WROOM-32, con una pagina local incluida.
+
+## Fotos de la maqueta
+
+![Vista general de la casa de Halloween iluminada](casa-halloween-vista-general.jpeg)
+
+![Detalle del caldero, los faroles y la calabaza iluminados](casa-halloween-detalle.jpeg)
 
 ## Cargar y abrir
 

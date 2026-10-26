@@ -1,8 +1,14 @@
-# Halloween house:
+# Halloween house: ESP32 lighting
 
 [Español](README.md) · **English**
 
 PlatformIO firmware for a classic ESP32 WROOM-32. Two independent data outputs control five PL9823 props and a 26-LED WS2812 strip. A local web page provides large illustrated play buttons and a separate settings page.
+
+## Model photos
+
+![Full view of the illuminated Halloween house](casa-halloween-vista-general.jpeg)
+
+![Close-up of the illuminated cauldron, lanterns and pumpkin](casa-halloween-detalle.jpeg)
 
 ## Build and upload
 
